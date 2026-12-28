@@ -1,0 +1,12 @@
+{
+  "name": "way-home",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node app/test.mjs && node test-server.mjs"
+  }
+}
