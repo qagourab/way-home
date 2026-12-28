@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Way Home: find a lost pet by photo</title>
+<meta name="description" content="Match a photo of a found cat or dog with registered pets. Registering is free; sponsors fund animal rescuers.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ffd23f'/><path d='M7 16 16 8l9 8v9H7z' fill='%231d1b16'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#found">Way Home</a>
+  <nav aria-label="Main">
+    <a href="#found">I found a pet <b class="badge" id="found-badge" hidden></b></a>
+    <a href="#pets">My pets <b class="badge" id="badge" hidden></b></a>
+    <a href="#fund">Rescuer fund</a>
+  </nav>
+</header>
+<main>
+  <p id="paused" class="status bad" role="status" hidden>Several people have reported you, so you cannot register, search or write until a person has checked. Others cannot find your pets for now.</p>
+  <section id="found">
+    <h1>Found a cat or dog?</h1>
+    <p class="lead">Add a photo. We compare the animal with registered pets nearby. Free, no account.</p>
+    <form id="found-form" class="panel">
+      <label class="drop"><input type="file" name="photo" accept="image/*" required><img alt="" hidden><span>Choose or take a photo<small>Best when the whole animal shows</small></span></label>
+      <div class="fields">
+        <fieldset><legend>It is a</legend>
+          <label><input type="radio" name="species" value="dog" required> Dog</label>
+          <label><input type="radio" name="species" value="cat"> Cat</label></fieldset>
+        <label>Found near <select name="area" required></select></label>
+        <label>Search within <select name="km"><option value="50">50 km</option><option value="200">200 km</option><option value="">All Malaysia</option></select></label>
+        <button>Find the owner</button>
+        <small>Owners of similar pets can see your photo and the area. Remove it any time.</small>
+        <button type="button" class="plain" id="sample" hidden>Try a sample photo</button>
+      </div>
+    </form>
+    <p id="found-status" class="status" role="status"></p>
+    <ol id="results" class="cards"></ol>
+    <div id="my-reports"></div>
+  </section>
+
+  <section id="pets" hidden>
+    <h1>Protect your pet before it goes missing</h1>
+    <p class="lead">Free. When someone reports a found animal that looks like yours, you see it here. For each new pet, our sponsor pays into the rescuer fund.</p>
+    <div id="my-pets"></div>
+    <form id="pet-form" class="panel">
+      <label class="drop"><input type="file" name="photos" accept="image/*" multiple required><img alt="" hidden><span>Add 2 or 3 photos<small>Different angles, one pet only</small></span></label>
+      <div class="fields">
+        <label>Name <input name="name" maxlength="30" required autocomplete="off"></label>
+        <fieldset><legend>It is a</legend>
+          <label><input type="radio" name="species" value="dog" required> Dog</label>
+          <label><input type="radio" name="species" value="cat"> Cat</label></fieldset>
+        <label>Lives near <select name="area" required></select></label>
+        <label>A mark only you know <input name="mark" maxlength="80" required autocomplete="off" placeholder="White spot under the chin"><small>Never shown to finders. It helps prove the pet is yours.</small></label>
+        <button>Register for free</button>
+        <small>People who find a similar animal see its photos, name and area. The sponsor sees totals only.</small>
+      </div>
+    </form>
+    <p id="pet-status" class="status" role="status"></p>
+    <aside id="plus">
+      <h2>Way Home Plus</h2>
+      <p id="plus-text"></p>
+      <button type="button" id="buy-plus"></button>
+    </aside>
+  </section>
+
+  <section id="fund" hidden>
+    <h1>Where the money goes</h1>
+    <p class="lead">Sponsor payments and Plus fees go into a fund for the food and vet bills of rescuers.</p>
+    <p class="total">RM <b id="total">0</b> <span>raised in this demo, with test payments</span></p>
+    <div id="sponsor"><label><span id="sponsor-text"></span><progress></progress></label><small>An invented sponsor. It pays once per pet, and nothing for repeats.</small></div>
+    <ul id="payments"></ul>
+  </section>
+</main>
+<dialog id="claim"><form method="dialog">
+  <h2>Tell the owner?</h2>
+  <p></p>
+  <label>Your message <textarea name="message" rows="3" maxlength="300" required></textarea></label>
+  <p class="row"><button value="send">Send</button><button value="cancel" class="plain" formnovalidate>Cancel</button></p>
+</form></dialog>
+<dialog id="safety"><form method="dialog">
+  <h2>Report or block this person?</h2>
+  <p>You will no longer see each other's pets, photos or messages. They are not told. You can undo a block at the bottom of the page.</p>
+  <label>Why? <select name="reason"><option value="">Just block, no report</option><option value="money">Asked for money</option><option value="rude">Rude or threatening</option><option value="fake">Fake photo or pet</option><option value="other">Something else</option></select></label>
+  <p><small>If you choose a reason, a copy of your messages and their photo is kept for up to 90 days, for a person to check.</small></p>
+  <p class="row"><button value="block">Block</button><button value="cancel" class="plain">Cancel</button></p>
+</form></dialog>
+<article id="poster" hidden></article>
+<footer><button type="button" class="quiet" id="unblock" hidden></button> Demo. No real money is taken. Photos are compared on your phone; smaller copies are stored on the Way Home server until you remove them, reports for 90 days at most. The matcher suggests, people decide: in tests on harder photos the right pet was in the top 10 about two times in three. <span id="credit" hidden>Sample pet photos: PetFinder.my. Their names and places are invented.</span></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
