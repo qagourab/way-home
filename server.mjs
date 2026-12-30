@@ -7,11 +7,11 @@ import { createServer } from 'node:http';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
-import { FREE_PETS, PLUS_PETS, PLUS_RM, SPONSOR, plusUntil, sponsorLeft, sponsorRefuses } from './app/fund.js';
+import { FREE_PETS, PLUS_PETS, PLUS_RM, REWARD, SHARES, SPONSOR, passedOn, plusUntil, sponsorLeft, sponsorRefuses } from './app/fund.js';
 import { AREAS, POSSIBLE, SHORTLIST, refuse, samePhoto, shortlist } from './app/match.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), APP = join(HERE, 'app');
-const DAY = 864e5, KEEP_REPORTS = 90 * DAY, MAX_BODY = 2e6, MAX_PHOTO = 6e5, MAX_STORED = 5000, MESSAGES_PER_DAY = 30, OWNERS_PER_REPORT = 3, FLAGS_PER_DAY = 5, PAUSE_AT = 3;
+const DAY = 864e5, KEEP_REPORTS = 90 * DAY, MAX_BODY = 2e6, MAX_PHOTO = 6e5, MAX_STORED = 5000, MESSAGES_PER_DAY = 30, OWNERS_PER_REPORT = 3, FLAGS_PER_DAY = 5, PAUSE_AT = 3, REWARD_EVERY = 30 * DAY;
 const REASONS = ['money', 'rude', 'fake', 'other'];
 const PER_ADDRESS = { minute: 300, devices: 20, reports: 30, sponsored: 6, flags: 1 };       // all but the first are per day; flags: per reported person
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.wasm': 'application/wasm', '.onnx': 'application/octet-stream' };
@@ -27,6 +27,7 @@ const SCHEMA = `
   CREATE TABLE IF NOT EXISTS threads (id TEXT PRIMARY KEY, pet TEXT NOT NULL REFERENCES pets ON DELETE CASCADE, report TEXT NOT NULL REFERENCES reports ON DELETE CASCADE, UNIQUE (pet, report));
   CREATE TABLE IF NOT EXISTS messages (thread TEXT NOT NULL REFERENCES threads ON DELETE CASCADE, device TEXT NOT NULL, text TEXT NOT NULL, at INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS payments (id TEXT PRIMARY KEY, device TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL, amount INTEGER NOT NULL, hashes TEXT NOT NULL, at INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS rewards (thread TEXT PRIMARY KEY REFERENCES threads ON DELETE CASCADE, amount INTEGER NOT NULL, passed INTEGER, at INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS blocks (device TEXT NOT NULL, other TEXT NOT NULL, PRIMARY KEY (device, other));
   CREATE TABLE IF NOT EXISTS abuse (id TEXT PRIMARY KEY, device TEXT NOT NULL, accused TEXT NOT NULL, reason TEXT NOT NULL, messages TEXT NOT NULL, jpeg BLOB, counts INTEGER NOT NULL, verdict TEXT, at INTEGER NOT NULL);
   CREATE INDEX IF NOT EXISTS photo_pet ON photos (pet);
@@ -95,6 +96,11 @@ export function createApp({ file = ':memory:', samples = [], now = Date.now, ori
   const blocked = (device) => new Set(q('SELECT other id FROM blocks WHERE device = ?1 UNION SELECT device FROM blocks WHERE other = ?1').all(device).map((r) => r.id));       // both ways
   const paused = () => new Set(q(`SELECT accused FROM abuse GROUP BY accused HAVING max(verdict = 'upheld') = 1 OR count(DISTINCT CASE WHEN counts = 1 AND verdict IS NULL THEN device END) >= ${PAUSE_AT}`).all().map((r) => r.accused));
   const hiddenFrom = (device) => blocked(device).union(paused());
+  function talk(device, id) {       // a conversation this person takes part in
+    const t = q('SELECT t.id, t.pet, p.device owner, r.device finder FROM threads t JOIN pets p ON p.id = t.pet JOIN reports r ON r.id = t.report WHERE t.id = ?').get(String(id)), away = blocked(device);
+    need(t && [t.owner, t.finder].includes(device) && !away.has(t.owner) && !away.has(t.finder), 'This conversation is gone.', 404);
+    return t;
+  }
 
   const routes = {
     'GET me': ({ device }) => {
@@ -102,6 +108,7 @@ export function createApp({ file = ':memory:', samples = [], now = Date.now, ori
       const threads = q(`SELECT t.id, t.pet, t.report, p.name, p.device owner, r.device finder, r.area FROM threads t JOIN pets p ON p.id = t.pet JOIN reports r ON r.id = t.report
         WHERE p.device = ?1 OR r.device = ?1`).all(device).filter((t) => !away.has(t.owner) && !away.has(t.finder)).map((t) => ({
         id: t.id, pet: t.pet, report: t.report, name: t.name, area: t.area, owner: t.owner === device, finder: t.finder === device, photo: photosOf('report', t.report)[0],
+        reward: q('SELECT amount, passed FROM rewards WHERE thread = ?').get(t.id) ?? null,
         messages: q('SELECT device, text, at FROM messages WHERE thread = ? ORDER BY rowid').all(t.id).map((m) => ({ mine: m.device === device, text: m.text, at: m.at })),
       }));
       return {
@@ -165,10 +172,36 @@ export function createApp({ file = ':memory:', samples = [], now = Date.now, ori
       return { id };
     },
     'POST messages': ({ device, input }) => {
-      const words = text(input.text, 300, 'a message'), t = q('SELECT p.device owner, r.device finder FROM threads t JOIN pets p ON p.id = t.pet JOIN reports r ON r.id = t.report WHERE t.id = ?').get(String(input.thread));
-      const away = blocked(device);
-      need(t && [t.owner, t.finder].includes(device) && !away.has(t.owner) && !away.has(t.finder), 'This conversation is gone.', 404);
-      say(String(input.thread), device, words);
+      const words = text(input.text, 300, 'a message');
+      say(talk(device, input.thread).id, device, words);
+      return {};
+    },
+    // The owner offers a reward once the pet is home. Simulated, and nothing is paid until the finder chooses.
+    'POST rewards': ({ device, input }) => {
+      const { amount } = input, t = talk(device, input.thread);
+      need(t.owner === device && t.finder !== device, 'Only the owner can offer a reward, and not to themselves.', 403);
+      need(Number.isInteger(amount) && amount >= REWARD.min && amount <= REWARD.max, `Please enter whole ringgit, from ${REWARD.min} to ${REWARD.max}.`);
+      need(q('SELECT count(DISTINCT device) n FROM messages WHERE thread = ?').get(t.id).n === 2, 'You can offer a reward once you have both written.', 409);
+      need(!q('SELECT 1 FROM rewards w JOIN threads t ON t.id = w.thread WHERE t.pet = ? AND w.at > ?').get(t.pet, now() - REWARD_EVERY), 'You already offered a reward for this pet.', 409);
+      q('INSERT OR REPLACE INTO rewards VALUES (?, ?, NULL, ?)').run(t.id, amount, now());
+      return {};
+    },
+    'DELETE rewards': ({ device, id }) => {
+      need(talk(device, id).owner === device && q('DELETE FROM rewards WHERE thread = ? AND passed IS NULL').run(id).changes, 'This offer can no longer be taken back.', 409);
+      return {};
+    },
+    // The finder decides, once. The amount they saw is sent along, in case the owner changed the offer meanwhile.
+    'POST choices': ({ device, input }) => {
+      const t = talk(device, input.thread), { amount, share } = input;
+      need(typeof share === 'string' && Object.hasOwn(SHARES, share), 'Please choose what to do with the reward.');
+      need(t.finder === device && t.owner !== device, 'Only the finder can choose.', 403);
+      const offer = q('SELECT amount FROM rewards WHERE thread = ? AND passed IS NULL').get(t.id);
+      need(offer && offer.amount === amount, 'This offer has changed. Please look again.', 409);
+      const passed = passedOn(offer.amount, share);
+      together(() => {
+        q('UPDATE rewards SET passed = ? WHERE thread = ?').run(passed, t.id);
+        if (passed) q('INSERT INTO payments VALUES (?, ?, ?, ?, ?, ?, ?)').run(newId(), t.owner, 'reward', 'Reward passed on by a finder', passed, '[]', now());
+      });
       return {};
     },
     // Blocks the other person of a conversation, a found pet or a found-animal photo; with a reason, also reports them.

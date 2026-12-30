@@ -8,9 +8,9 @@ SERVER = 20 * 12                            # GUESS: small server and database f
 
 CASES = {
     #            plus: share of users paying, price | register: share of users | sponsor: RM per registered pet
-    'low':    dict(plus=.005, price=24, register=.10, sponsor=0, insured=0, commission=0, reunited=.05, give=.25, gift=30),
-    'middle': dict(plus=.015, price=24, register=.25, sponsor=2, insured=.005, commission=.05, reunited=.10, give=.40, gift=50),
-    'high':   dict(plus=.030, price=24, register=.40, sponsor=5, insured=.010, commission=.10, reunited=.20, give=.50, gift=80),
+    'low':    dict(plus=.005, price=24, register=.10, sponsor=0, insured=0, commission=0, reunited=.05, offer=.25, reward=100, passed=.25),
+    'middle': dict(plus=.015, price=24, register=.25, sponsor=2, insured=.005, commission=.05, reunited=.10, offer=.50, reward=300, passed=.50),
+    'high':   dict(plus=.030, price=24, register=.40, sponsor=5, insured=.010, commission=.10, reunited=.20, offer=.70, reward=500, passed=.70),
 }
 
 
@@ -20,7 +20,7 @@ def income(c):
         'owners, paid extras': USERS * c['plus'] * (c['price'] - FEE(c['price'])),
         'sponsors, per registered pet': pets * c['sponsor'],
         'insurance referrals': pets * c['insured'] * INSURANCE * c['commission'],
-        'gifts after a reunion': pets * LOST * c['reunited'] * c['give'] * (c['gift'] - FEE(c['gift'])),
+        'rewards passed on': pets * LOST * c['reunited'] * c['offer'] * (c['reward'] * c['passed'] - FEE(c['reward'])),       # GUESS: how many offer, how much, share passed on
         'server': -SERVER,
     }
     return {k: v * 1000 / USERS for k, v in parts.items()}

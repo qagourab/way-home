@@ -10,15 +10,17 @@ No source found measures what Malaysian owners would pay for lost-pet protection
 | Owners, paid extras at RM 24 | 115 | 346 | 693 |
 | Sponsors, per registered pet | 0 | 500 | 2,000 |
 | Insurance referrals | 0 | 23 | 147 |
-| Gifts after a reunion | 1 | 15 | 94 |
+| Rewards finders pass on | 1 | 54 | 573 |
 | Server | -24 | -24 | -24 |
-| **Left for rescuers** | **93** | **860** | **2,909** |
+| **Left for rescuers** | **92** | **899** | **3,389** |
+
+Updated December 28, 2026: rewards replace the thank-you gifts (1, 15, 94).
 
 - For scale: spaying a cat costs about RM 80 to 120 [1]. Low pays for about one, middle for about nine.
-- Middle without any sponsor or insurer: RM 337. More than half of the middle case rests on a sponsor nobody has asked yet.
-- The server costs RM 240 a year however few users there are. The low case loses money below about 2,060 users in total, and the
-  middle case below about 270.
-- The first idea (RM 12 a year, only payers registered) gives RM 146 with the middle case's 1.5% paying.
+- Middle without any sponsor or insurer: RM 377. More than half of the middle case rests on a sponsor nobody has asked yet.
+- The server costs RM 240 a year however few users there are. The low case loses money below about 2,100 users in total, and the
+  middle case below about 260.
+- The first idea (RM 12 a year, only payers registered) gives RM 149 with the middle case's 1.5% paying.
 - Check: apps in India and Southeast Asia earn a median of $0.06 to 0.09 per download in 60 days [2], very roughly RM 250 to
   400 per 1,000. The middle owner line (346) fits; the high one (693) is about twice that.
 
@@ -45,7 +47,8 @@ payers were registered, nearly every found pet would have no match, and the prod
 ## Guesses with no direct evidence
 
 Share of users who register a pet (10, 25, 40%), what a sponsor pays per registered pet (RM 0, 2, 5), share taking
-insurance (0, 0.5, 1%), how often the service causes a reunion and how much people then give, and the server (RM 20 a
+insurance (0, 0.5, 1%), how often the service causes a reunion, how many owners offer a reward (25, 50, 70%), how much (RM 100, 300, 500), the
+share finders pass on (25, 50, 70%), and the server (RM 20 a
 month for the whole service, at 10,000 users). Sponsor price and registrations matter most.
 
 ## Changes this asks for

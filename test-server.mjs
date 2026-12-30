@@ -176,6 +176,29 @@ createApp({ file: shared, now: () => clock }).emit('close');
 assert.deepEqual({ ...look.prepare('SELECT count(*) n, max(messages) m, max(jpeg) j FROM abuse').get() }, { n: 1, m: '[]', j: null });
 look.close();
 
+// reward: only the owner offers, only the finder chooses, once; only the part passed on reaches the fund
+const thanks = await serve(), [mum, kind, thief] = [thanks.phone(), thanks.phone(), thanks.phone()];
+await mum('POST', 'pets', pet(1));
+const seen = await kind('POST', 'reports', report(1)), chat = (await kind('POST', 'threads', { pet: seen.results[0].pet, report: seen.report, text: 'Found' })).id;
+const offer = async (amount, who = mum) => (await who('POST', 'rewards', { thread: chat, amount })).status, choose = async (share, amount, who = kind) => (await who('POST', 'choices', { thread: chat, share, amount })).status;
+const fund = async () => (await thief('GET', 'me')).fund.total, rewardOf = async (who) => (await who('GET', 'me')).threads[0].reward;
+assert.equal(await offer(100), 409);       // the owner has not written yet
+await mum('POST', 'messages', { thread: chat, text: 'Mine!' });
+for (const amount of [9, 1001, -50, 10.5, '100', null, undefined]) assert.equal(await offer(amount), 400, String(amount));
+assert.deepEqual([await offer(100, kind), await offer(100, thief), await choose('all', 100)], [403, 404, 409]);
+assert.equal(await offer(500), 200); assert.equal(await offer(100), 409);
+assert.deepEqual(await rewardOf(kind), { amount: 500, passed: null }); assert.equal(await fund(), 2);       // an offer is not money yet
+assert.equal((await kind('DELETE', `rewards/${chat}`)).status, 409); assert.equal((await thief('DELETE', `rewards/${chat}`)).status, 404);
+assert.equal((await mum('DELETE', `rewards/${chat}`)).status, 200); assert.equal(await offer(25), 200);
+assert.deepEqual([await choose('half', 500), await choose('toString', 25), await choose('half', 25, mum), await choose('half', 25, thief)], [409, 400, 403, 404]);       // the first saw the old offer
+assert.equal(await choose('half', 25), 200); assert.equal(await choose('all', 25), 409); assert.equal(await fund(), 15);
+assert.deepEqual(await rewardOf(mum), { amount: 25, passed: 13 }); assert.equal((await mum('DELETE', `rewards/${chat}`)).status, 409); assert.equal(await offer(100), 409);
+clock += 31 * DAY; assert.equal(await offer(100), 200); assert.equal(await choose('none', 100), 200); assert.equal(await fund(), 15);       // lost and found again later
+assert.equal((await mum('DELETE', `pets/${seen.results[0].pet}`)).status, 200); assert.equal(await fund(), 15);
+const own = await mum('POST', 'pets', pet(2)), self = await mum('POST', 'reports', report(2)), alone = (await mum('POST', 'threads', { pet: self.results[0].pet, report: self.report, text: 'me' })).id;
+assert.equal(own.status, 200); assert.equal((await mum('POST', 'rewards', { thread: alone, amount: 50 })).status, 403);
+thanks.server.close(); thanks.server.closeAllConnections();
+
 // behind a proxy, over https: secure cookie, own address only, and an invented visitor address does not reset the limits
 const live = await serve(undefined, { origin: 'https://way.example', proxies: 1 }), post = (from, origin = 'https://way.example') => fetch(`${live.base}/api/plus`, { method: 'POST', headers: { origin, 'content-type': 'application/json', 'x-forwarded-for': from }, body: '{}' });
 assert.match((await post('1.1.1.1')).headers.get('set-cookie'), /; Secure$/);

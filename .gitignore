@@ -2,3 +2,6 @@ server-data/
 node_modules/
 app/model/samples/
 app/model/samples.json
+real-photos/**/photos/
+real-photos/**/vectors*.json
+__pycache__/

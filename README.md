@@ -30,17 +30,23 @@ Run the checks with `npm test`.
 On 1,500 pets from rescuers the model had never seen, the right pet was in the top 10 for 71.0% of photos, against 60.2% without
 training. On harder photos, taken in places that look different, it was 67.8% against 53.5%.
 
+When the app finds no animal, it asks the person to put a box around it. On 44 pets from Wikimedia Commons, photographed at least two weeks
+apart, the right pet was in the top 3 for 31 (70%) before zooming was added. `real-photos/` has the rules, both tests and their limits.
+
+Once a pet is home, its owner can offer the finder a reward, and the finder can pass some or all of it on to rescuers.
+
 ## Files
 
 | File | What it does |
 |---|---|
-| `app/` | The page. `vision.js` runs the models, `match.js` ranks pets, `fund.js` holds the sponsor's rules |
+| `app/` | The page. `vision.js` runs the models, `match.js` ranks pets, `fund.js` holds the rules for sponsors and rewards |
 | `app/model/` | The two models in ONNX format |
 | `server.mjs` | Pets, reports, messages, payments and limits, stored in SQLite |
 | `start.mjs` | Entry file for hosting |
 | `moderate.mjs` | For the person who checks abuse reports |
 | `way_home.ipynb` | Training, tests and export of both models. Runs on Kaggle, on a processor, in about two and a half hours |
 | `income.py`, `income.md` | The income estimates and their sources |
+| `real-photos/` | Two tests on photos from elsewhere: rules, scripts and lists, without the photos |
 
 ## Put it online
 
@@ -62,7 +68,7 @@ have accepted its rules.
 
 - There are no accounts. An owner who clears their browser loses access to their pets.
 - The server trusts the numbers a phone sends with its photo.
-- The test photos of a pet come from the same listing. Expect lower scores for photos taken by a stranger weeks later.
+- It has not been tried on animals that were really lost, and one dog in the second test says nothing about dogs.
 
 ## Licence
 
