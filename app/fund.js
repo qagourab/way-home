@@ -3,6 +3,8 @@ import { STRONG, samePhoto, similarity } from './match.js';
 
 export const PLUS_RM = 24, FREE_PETS = 2, PLUS_PETS = 10;
 export const SPONSOR = { name: 'Sample Pet Food', perPet: 2, budget: 500, perDevice: 2 };
+export const REWARD = { min: 10, max: 1000 }, SHARES = { all: 1, half: .5, none: 0 };       // what a finder passes on to rescuers
+export const passedOn = (amount, share) => Math.round(amount * SHARES[share]);
 const YEAR = 365 * 864e5;
 
 export const plusUntil = (payments, now) => {

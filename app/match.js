@@ -33,6 +33,12 @@ export function shortlist(photo, entries, maxKm = Infinity) {
 
 export const samePhoto = (a, b) => [...a].filter((c, i) => c !== b[i]).length <= SAME_PHOTO_BITS;
 
+// The square a person placed on a w x h photo, kept inside it. x and y are its middle, size its share of the shorter side; all 0 to 1.
+export function square(w, h, { x, y, size }) {
+  const side = Math.max(1, Math.round(Math.min(w, h) * size)), from = (middle, whole) => Math.round(Math.min(Math.max(middle * whole - side / 2, 0), whole - side));
+  return { left: from(x, w), top: from(y, h), side };
+}
+
 export const NO_ANIMAL = 'No cat or dog found in this photo. Try one where the whole animal shows.';
 
 // Why a found report is refused, or null. `reports` are the ones made on this device.

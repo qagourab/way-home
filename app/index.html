@@ -67,7 +67,7 @@
 
   <section id="fund" hidden>
     <h1>Where the money goes</h1>
-    <p class="lead">Sponsor payments and Plus fees go into a fund for the food and vet bills of rescuers.</p>
+    <p class="lead">Sponsor payments, Plus fees and rewards that finders pass on go into a fund for the food and vet bills of rescuers.</p>
     <p class="total">RM <b id="total">0</b> <span>raised in this demo, with test payments</span></p>
     <div id="sponsor"><label><span id="sponsor-text"></span><progress></progress></label><small>An invented sponsor. It pays once per pet, and nothing for repeats.</small></div>
     <ul id="payments"></ul>
@@ -78,6 +78,20 @@
   <p></p>
   <label>Your message <textarea name="message" rows="3" maxlength="300" required></textarea></label>
   <p class="row"><button value="send">Send</button><button value="cancel" class="plain" formnovalidate>Cancel</button></p>
+</form></dialog>
+<dialog id="zoom"><form method="dialog">
+  <h2></h2>
+  <p role="status"></p>
+  <div class="stage" tabindex="0" role="group" aria-label="Your photo with a box. Arrow keys move the box."><img alt="Your photo"><span></span></div>
+  <label>Size of the box <input type="range" min="10" max="100"></label>
+  <p class="row"><button value="use">Use this part</button><button value="cancel" class="plain">Cancel</button></p>
+</form></dialog>
+<dialog id="reward"><form method="dialog">
+  <h2>Thank the finder</h2>
+  <p>Only do this once your pet is back with you. Never pay anyone first.</p>
+  <label>Reward in RM (test payment) <input type="number" inputmode="numeric" step="1" required></label>
+  <p><small>The finder can keep it or pass some or all of it to rescuers. You pay nothing until they choose.</small></p>
+  <p class="row"><button value="offer">Offer reward</button><button value="cancel" class="plain" formnovalidate>Cancel</button></p>
 </form></dialog>
 <dialog id="safety"><form method="dialog">
   <h2>Report or block this person?</h2>

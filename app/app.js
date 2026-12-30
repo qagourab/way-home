@@ -1,5 +1,5 @@
-import { FREE_PETS, PLUS_PETS, PLUS_RM, SPONSOR } from './fund.js';
-import { AREAS, NO_ANIMAL, POSSIBLE, STRONG, label, samePhoto } from './match.js';
+import { FREE_PETS, PLUS_PETS, PLUS_RM, REWARD, SPONSOR, passedOn } from './fund.js';
+import { AREAS, NO_ANIMAL, POSSIBLE, STRONG, label, samePhoto, square } from './match.js';
 
 const REFRESH = 5000;
 const $ = (s, from = document) => from.querySelector(s);
@@ -25,13 +25,58 @@ worker.onerror = () => { waiting.forEach(([, fail]) => fail(new Error('The match
 const ask = (blob) => new Promise((ok, fail) => { waiting.set(++jobs, [ok, fail]); worker.postMessage({ id: jobs, blob }); });
 
 // A smaller fresh copy: quick to send, and hidden photo details such as the place are dropped.
-async function shrink(file) {
+async function shrink(file, box) {
   let bitmap;
   try { bitmap = await createImageBitmap(file); } catch { throw new Error('This file could not be read as a photo.'); }
-  const k = Math.min(1, 640 / Math.max(bitmap.width, bitmap.height)), c = el('canvas', { width: Math.max(1, Math.round(bitmap.width * k)), height: Math.max(1, Math.round(bitmap.height * k)) });
-  c.getContext('2d').drawImage(bitmap, 0, 0, c.width, c.height);
+  const { left, top, side } = box ? square(bitmap.width, bitmap.height, box) : { left: 0, top: 0 }, w = side ?? bitmap.width, h = side ?? bitmap.height;
+  const k = Math.min(1, 640 / Math.max(w, h)), c = el('canvas', { width: Math.max(1, Math.round(w * k)), height: Math.max(1, Math.round(h * k)) });
+  c.getContext('2d').drawImage(bitmap, left, top, w, h, 0, 0, c.width, c.height);
   bitmap.close();
   return new Promise((ok) => c.toBlob(ok, 'image/jpeg', .88));
+}
+
+// Asks the person to put a box around the animal. Gives the box, or null if they cancel.
+function zoom(file, title, help, box) {
+  const dialog = $('#zoom'), stage = $('.stage', dialog), img = $('img', stage), mark = $('span', stage), size = $('input', dialog);
+  const place = (change) => {
+    Object.assign(box, change);
+    const { left, top, side } = square(img.clientWidth, img.clientHeight, box);
+    Object.assign(box, { x: (left + side / 2) / img.clientWidth, y: (top + side / 2) / img.clientHeight });
+    Object.assign(mark.style, { left: `${left}px`, top: `${top}px`, width: `${side}px`, height: `${side}px` });
+  };
+  const point = (e) => { const r = img.getBoundingClientRect(); place({ x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }); };
+  $('h2', dialog).textContent = title;
+  $('p', dialog).textContent = help;
+  size.value = box.size * 100;
+  size.oninput = () => place({ size: size.value / 100 });
+  stage.onpointerdown = (e) => { stage.setPointerCapture(e.pointerId); point(e); };
+  stage.onpointermove = (e) => { if (e.buttons) point(e); };
+  stage.onkeydown = (e) => {
+    const step = { ArrowLeft: [-.03, 0], ArrowRight: [.03, 0], ArrowUp: [0, -.03], ArrowDown: [0, .03] }[e.key];
+    if (step) { e.preventDefault(); place({ x: box.x + step[0], y: box.y + step[1] }); }
+  };
+  img.ondragstart = () => false;
+  img.onload = () => place({});
+  img.src = URL.createObjectURL(file);
+  const resized = () => place({});
+  addEventListener('resize', resized);
+  dialog.returnValue = '';
+  dialog.showModal();
+  return new Promise((ok) => { dialog.onclose = () => { removeEventListener('resize', resized); URL.revokeObjectURL(img.src); ok(dialog.returnValue === 'use' ? box : null); }; });
+}
+// Finds the animal in a photo, with the person's help if needed. The fingerprint stays that of the whole photo, so another part of
+// the same photo is not a new one for the sponsor.
+async function find(file, which) {
+  const box = { x: .5, y: .5, size: .5 };
+  let photo = await shrink(file), seen = await ask(photo), help = 'We could not find a cat or dog. Tap it, then make the box just fit.';
+  const { hash } = seen;
+  while (!seen.found) {
+    if (!await zoom(file, `Where is the animal${which}?`, help, box)) return { found: false };
+    photo = await shrink(file, box);
+    seen = await ask(photo);
+    help = 'Still no cat or dog found. Try a tighter or a wider box, or cancel and use another photo.';
+  }
+  return { ...seen, hash, photo };
 }
 
 // ---- shared parts of the page
@@ -72,6 +117,33 @@ const safety = (target, statusId, done = () => {}) => el('button', { type: 'butt
   };
 } });
 
+// ---- reward: the owner offers it when the pet is home, the finder decides where it goes
+Object.assign($('#reward input'), REWARD);
+function reward(t, statusId) {
+  if (t.owner && t.finder) return '';
+  const box = el('div', { className: 'reward' }), say = (textContent) => box.append(el('p', { textContent }));
+  const act = (textContent, className, work) => el('button', { type: 'button', textContent, className, onclick: () => busy(box, statusId, async () => { await work(); status(statusId, ''); await draw(true); }) });
+  if (!t.reward) {
+    if (!t.owner || new Set(t.messages.map((m) => m.mine)).size < 2) return '';
+    box.append(el('button', { type: 'button', className: 'plain', textContent: `${t.name} is home: offer a reward`, onclick: () => {
+      const dialog = $('#reward'), input = $('input', dialog);
+      input.value = dialog.returnValue = '';
+      dialog.showModal();
+      dialog.onclose = () => dialog.returnValue === 'offer' && busy(box, statusId, async () => { await api('POST', 'rewards', { thread: t.id, amount: Number(input.value) }); status(statusId, ''); await draw(true); });
+    } }));
+    return box;
+  }
+  const { amount, passed } = t.reward;
+  if (passed !== null) say(`${passed ? `RM ${passed} went to rescuers` : 'Nothing went to rescuers'}, RM ${amount - passed} to ${t.owner ? 'the finder' : 'you'} (test payment).${passed ? ' Thank you!' : ''}`);
+  else if (t.owner) { say(`You offered RM ${amount}. You pay nothing until the finder chooses.`); box.append(act('Take it back', 'plain', () => api('DELETE', `rewards/${t.id}`))); }
+  else {
+    say(`${t.name} is home! The owner offers you RM ${amount} (test payment). Keep it, or help rescuers feed and treat other animals?`);
+    const choose = (words, share) => act(words, 'plain', () => api('POST', 'choices', { thread: t.id, amount, share }));
+    box.append(el('p', { className: 'row' }, choose('Give all to rescuers', 'all'), choose(`Give RM ${passedOn(amount, 'half')}, keep the rest`, 'half'), choose('Keep it all', 'none')));
+  }
+  return box;
+}
+
 function thread(t, title, statusId) {
   const box = el('textarea', { name: 'text', rows: 2, maxLength: 300, required: true, ariaLabel: 'Your reply', id: `reply-${t.id}` }), form = el('form', {}, box, el('button', { textContent: 'Reply' }));
   form.addEventListener('submit', (e) => {
@@ -79,17 +151,17 @@ function thread(t, title, statusId) {
     busy(form, statusId, async () => { await api('POST', 'messages', { thread: t.id, text: box.value }); box.value = ''; status(statusId, ''); await draw(true); });
   });
   return el('article', { className: 'thread' }, el('img', { src: t.photo, alt: 'The found animal' }),
-    el('div', {}, el('b', { textContent: title }), el('ul', {}, ...t.messages.map((m) => el('li', { className: m.mine ? 'mine' : '', textContent: `${m.mine ? 'You' : 'Them'}: ${m.text}` }))), form,
+    el('div', {}, el('b', { textContent: title }), el('ul', {}, ...t.messages.map((m) => el('li', { className: m.mine ? 'mine' : '', textContent: `${m.mine ? 'You' : 'Them'}: ${m.text}` }))), form, reward(t, statusId),
       t.owner && t.finder ? '' : safety({ thread: t.id }, statusId, () => $(`#result-${t.pet}`)?.remove())));
 }
 
 // ---- found a pet
-async function search({ blob, species, area, km, sampleOf }) {
+async function search({ file, species, area, km, sampleOf }) {
   $('#results').replaceChildren();
   status('#found-status', 'Looking at the animal. The first time takes longer, while the matcher loads.');
-  const seen = await ask(blob), sample = sampleOf !== undefined;
+  const sample = sampleOf !== undefined, seen = sample ? await ask(file) : await find(file, '');
   if (!seen.found) throw new Error(NO_ANIMAL);
-  const { report, results, compared, place } = await api('POST', 'reports', { species, area, km, vector: seen.vector, hash: seen.hash, ...(sample ? { sample, sampleOf } : { photo: await base64(blob) }) });
+  const { report, results, compared, place } = await api('POST', 'reports', { species, area, km, vector: seen.vector, hash: seen.hash, ...(sample ? { sample, sampleOf } : { photo: await base64(seen.photo) }) });
   $('#results').replaceChildren(...results.map((r) => Object.assign(card(r.photo, r.name, r.score, `${r.area}, ${r.km} km away`,
     el('button', { type: 'button', textContent: 'This is the one', onclick: (e) => write('Tell the owner?', 'The owner gets your photo and message, not your name or number. Before you hand the pet over, ask them to describe its secret mark.', 'I think I found your pet. It is safe with me.', e.target,
       (text) => sample || r.sample ? 'Sample only, nothing sent' : api('POST', 'threads', { pet: r.pet, report, text }).then(() => 'Sent to the owner')) }),
@@ -102,7 +174,7 @@ async function search({ blob, species, area, km, sampleOf }) {
 $('#found-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
-  busy(e.target, '#found-status', async () => search({ blob: await shrink(f.get('photo')), species: f.get('species'), area: f.get('area'), km: Number(f.get('km')) }));
+  busy(e.target, '#found-status', async () => search({ file: f.get('photo'), species: f.get('species'), area: f.get('area'), km: Number(f.get('km')) }));
 });
 const samples = await fetch('model/samples.json').then((r) => r.ok ? r.json() : []).catch(() => []);
 $('#sample').addEventListener('click', () => {
@@ -110,7 +182,7 @@ $('#sample').addEventListener('click', () => {
   form.reset();
   img.src = url; img.hidden = false;
   form.species.value = species; form.km.value = '';
-  busy(form, '#found-status', async () => search({ blob: await (await fetch(url)).blob(), species, area: form.area.value, km: 0, sampleOf: `sample-${i}` }));
+  busy(form, '#found-status', async () => search({ file: await (await fetch(url)).blob(), species, area: form.area.value, km: 0, sampleOf: `sample-${i}` }));
 });
 
 // The one message window, for finders and owners. `send` returns the new text of the button.
@@ -137,13 +209,14 @@ $('#pet-form').addEventListener('submit', (e) => {
     const files = f.getAll('photos');
     if (files.length < 2 || files.length > 3) throw new Error('Please add 2 or 3 photos.');
     status('#pet-status', 'Looking at the photos. The first time takes longer, while the matcher loads.');
-    const photos = await Promise.all(files.map(shrink)), seen = [];
-    for (const p of photos) seen.push(await ask(p));
-    const blank = seen.findIndex((s) => !s.found);
-    if (blank >= 0) throw new Error(`No cat or dog found in photo ${blank + 1}. Try one where the whole animal shows.`);
+    const seen = [];
+    for (const [i, file] of files.entries()) {
+      seen.push(await find(file, ` in photo ${i + 1}`));
+      if (!seen[i].found) throw new Error(`No cat or dog found in photo ${i + 1}. Try one where the whole animal shows.`);
+    }
     if (seen.some((s, i) => seen.some((t, j) => j > i && samePhoto(s.hash, t.hash)))) throw new Error('Two of these photos are the same. Please use different ones.');
     const name = f.get('name').trim();
-    const { refused } = await api('POST', 'pets', { name, species: f.get('species'), area: f.get('area'), mark: f.get('mark'), photos: await Promise.all(photos.map(base64)), vectors: seen.map((s) => s.vector), hashes: seen.map((s) => s.hash) });
+    const { refused } = await api('POST', 'pets', { name, species: f.get('species'), area: f.get('area'), mark: f.get('mark'), photos: await Promise.all(seen.map((s) => base64(s.photo))), vectors: seen.map((s) => s.vector), hashes: seen.map((s) => s.hash) });
     form.reset();
     $('.drop img', form).hidden = true;
     status('#pet-status', `${name} is registered. ${refused ? `No sponsor payment this time: ${refused}.` : `${SPONSOR.name} added RM ${SPONSOR.perPet} to the rescuer fund (test payment).`}`);
@@ -166,7 +239,7 @@ const removal = (path, question, statusId) => el('button', { type: 'button', cla
   if (!confirm(question)) return;
   try { await api('DELETE', path); await draw(true); } catch (e) { status(statusId, e.message, true); }
 } });
-const waitingFor = (threads) => threads.filter((t) => !t.messages.at(-1).mine).length;
+const waitingFor = (threads) => threads.filter((t) => !t.messages.at(-1).mine || (!t.owner && t.reward?.passed === null)).length;
 function badge(id, n) { $(id).hidden = !n; $(id).textContent = n; }
 
 function show(me) {

@@ -1,7 +1,7 @@
 // node test.mjs
 import assert from 'node:assert/strict';
-import { SPONSOR, plusUntil, sponsorLeft, sponsorRefuses } from './fund.js';
-import { AREAS, km, refuse, samePhoto, shortlist } from './match.js';
+import { SPONSOR, passedOn, plusUntil, sponsorLeft, sponsorRefuses } from './fund.js';
+import { AREAS, km, refuse, samePhoto, shortlist, square } from './match.js';
 
 assert.equal(km('Klang', 'Klang'), 0);
 assert.ok(Math.abs(km('Kuala Lumpur', 'George Town') - 293) < 10);
@@ -34,4 +34,8 @@ assert.equal(sponsorRefuses(tom, [pet('x', 'dog', 'Klang', [.8, .6]), pet('y', '
 assert.match(sponsorRefuses(tom, [], [paid(1, other), paid(2, other)]), /per owner/);
 assert.match(sponsorRefuses(tom, [], [{ ...paid(1, other), amount: SPONSOR.budget - 1 }]), /used up/);
 assert.equal(sponsorLeft([plus, paid(1, h), { amount: 12 }]), SPONSOR.budget - SPONSOR.perPet);
+assert.deepEqual(['all', 'half', 'none'].map((s) => passedOn(25, s)), [25, 13, 0]);
+assert.deepEqual(square(800, 600, { x: .5, y: .5, size: .5 }), { left: 250, top: 150, side: 300 });
+assert.deepEqual(square(800, 600, { x: 1, y: 0, size: .5 }), { left: 500, top: 0, side: 300 });       // stays inside the photo
+assert.deepEqual(square(600, 800, { x: .1, y: .9, size: 1 }), { left: 0, top: 200, side: 600 });
 console.log('all checks passed');
