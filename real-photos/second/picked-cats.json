@@ -1,0 +1,534 @@
+[
+ {
+  "species": "cat",
+  "name": "0404",
+  "old": [
+   "cat_individuals_dataset/0404/0404_000.JPG",
+   "cat_individuals_dataset/0404/0404_001.JPG",
+   "cat_individuals_dataset/0404/0404_002.JPG",
+   "cat_individuals_dataset/0404/0404_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0404/0404_024.JPG",
+   "cat_individuals_dataset/0404/0404_023.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0349",
+  "old": [
+   "cat_individuals_dataset/0349/0349_000.jpg",
+   "cat_individuals_dataset/0349/0349_001.jpg",
+   "cat_individuals_dataset/0349/0349_002.jpg",
+   "cat_individuals_dataset/0349/0349_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0349/0349_009.jpg",
+   "cat_individuals_dataset/0349/0349_008.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0347",
+  "old": [
+   "cat_individuals_dataset/0347/0347_000.jpg",
+   "cat_individuals_dataset/0347/0347_001.jpg",
+   "cat_individuals_dataset/0347/0347_002.jpg",
+   "cat_individuals_dataset/0347/0347_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0347/0347_013.jpg",
+   "cat_individuals_dataset/0347/0347_012.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0441",
+  "old": [
+   "cat_individuals_dataset/0441/0441_000.JPG",
+   "cat_individuals_dataset/0441/0441_001.JPG",
+   "cat_individuals_dataset/0441/0441_002.JPG",
+   "cat_individuals_dataset/0441/0441_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0441/0441_041.JPG",
+   "cat_individuals_dataset/0441/0441_040.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0175",
+  "old": [
+   "cat_individuals_dataset/0175/0175_000.JPG",
+   "cat_individuals_dataset/0175/0175_001.JPG",
+   "cat_individuals_dataset/0175/0175_002.JPG",
+   "cat_individuals_dataset/0175/0175_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0175/0175_018.JPG",
+   "cat_individuals_dataset/0175/0175_017.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0516",
+  "old": [
+   "cat_individuals_dataset/0516/0516_000.jpg",
+   "cat_individuals_dataset/0516/0516_001.jpg",
+   "cat_individuals_dataset/0516/0516_002.jpg",
+   "cat_individuals_dataset/0516/0516_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0516/0516_026.jpg",
+   "cat_individuals_dataset/0516/0516_025.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0171",
+  "old": [
+   "cat_individuals_dataset/0171/0171_000.JPG",
+   "cat_individuals_dataset/0171/0171_001.JPG",
+   "cat_individuals_dataset/0171/0171_002.JPG",
+   "cat_individuals_dataset/0171/0171_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0171/0171_015.JPG",
+   "cat_individuals_dataset/0171/0171_014.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0424",
+  "old": [
+   "cat_individuals_dataset/0424/0424_000.jpg",
+   "cat_individuals_dataset/0424/0424_001.jpg",
+   "cat_individuals_dataset/0424/0424_002.jpg",
+   "cat_individuals_dataset/0424/0424_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0424/0424_019.jpg",
+   "cat_individuals_dataset/0424/0424_018.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0351",
+  "old": [
+   "cat_individuals_dataset/0351/0351_000.jpg",
+   "cat_individuals_dataset/0351/0351_001.jpg",
+   "cat_individuals_dataset/0351/0351_002.jpg",
+   "cat_individuals_dataset/0351/0351_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0351/0351_009.jpg",
+   "cat_individuals_dataset/0351/0351_008.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0220",
+  "old": [
+   "cat_individuals_dataset/0220/0220_000.jpg",
+   "cat_individuals_dataset/0220/0220_001.jpg",
+   "cat_individuals_dataset/0220/0220_002.jpg",
+   "cat_individuals_dataset/0220/0220_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0220/0220_068.jpg",
+   "cat_individuals_dataset/0220/0220_067.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0242",
+  "old": [
+   "cat_individuals_dataset/0242/0242_000.jpg",
+   "cat_individuals_dataset/0242/0242_001.jpg",
+   "cat_individuals_dataset/0242/0242_002.jpg",
+   "cat_individuals_dataset/0242/0242_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0242/0242_015.jpg",
+   "cat_individuals_dataset/0242/0242_014.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0412",
+  "old": [
+   "cat_individuals_dataset/0412/0412_000.JPG",
+   "cat_individuals_dataset/0412/0412_001.JPG",
+   "cat_individuals_dataset/0412/0412_002.JPG",
+   "cat_individuals_dataset/0412/0412_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0412/0412_019.JPG",
+   "cat_individuals_dataset/0412/0412_018.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0399",
+  "old": [
+   "cat_individuals_dataset/0399/0399_000.jpg",
+   "cat_individuals_dataset/0399/0399_001.jpg",
+   "cat_individuals_dataset/0399/0399_002.jpg",
+   "cat_individuals_dataset/0399/0399_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0399/0399_023.jpg",
+   "cat_individuals_dataset/0399/0399_022.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0470",
+  "old": [
+   "cat_individuals_dataset/0470/0470_000.JPG",
+   "cat_individuals_dataset/0470/0470_001.JPG",
+   "cat_individuals_dataset/0470/0470_002.JPG",
+   "cat_individuals_dataset/0470/0470_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0470/0470_010.JPG",
+   "cat_individuals_dataset/0470/0470_009.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0480",
+  "old": [
+   "cat_individuals_dataset/0480/0480_000.jpg",
+   "cat_individuals_dataset/0480/0480_001.jpg",
+   "cat_individuals_dataset/0480/0480_002.jpg",
+   "cat_individuals_dataset/0480/0480_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0480/0480_037.jpg",
+   "cat_individuals_dataset/0480/0480_036.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0407",
+  "old": [
+   "cat_individuals_dataset/0407/0407_001.jpg",
+   "cat_individuals_dataset/0407/0407_002.jpg",
+   "cat_individuals_dataset/0407/0407_003.jpg",
+   "cat_individuals_dataset/0407/0407_004.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0407/0407_027.jpg",
+   "cat_individuals_dataset/0407/0407_026.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0023",
+  "old": [
+   "cat_individuals_dataset/0023/0023_000.JPG",
+   "cat_individuals_dataset/0023/0023_001.JPG",
+   "cat_individuals_dataset/0023/0023_002.JPG",
+   "cat_individuals_dataset/0023/0023_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0023/0023_011.JPG",
+   "cat_individuals_dataset/0023/0023_010.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0250",
+  "old": [
+   "cat_individuals_dataset/0250/0250_000.jpg",
+   "cat_individuals_dataset/0250/0250_001.jpg",
+   "cat_individuals_dataset/0250/0250_002.jpg",
+   "cat_individuals_dataset/0250/0250_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0250/0250_009.jpg",
+   "cat_individuals_dataset/0250/0250_008.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0435",
+  "old": [
+   "cat_individuals_dataset/0435/0435_000.jpg",
+   "cat_individuals_dataset/0435/0435_001.jpg",
+   "cat_individuals_dataset/0435/0435_002.jpg",
+   "cat_individuals_dataset/0435/0435_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0435/0435_028.jpg",
+   "cat_individuals_dataset/0435/0435_027.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0137",
+  "old": [
+   "cat_individuals_dataset/0137/0137_000.JPG",
+   "cat_individuals_dataset/0137/0137_001.JPG",
+   "cat_individuals_dataset/0137/0137_002.JPG",
+   "cat_individuals_dataset/0137/0137_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0137/0137_032.JPG",
+   "cat_individuals_dataset/0137/0137_031.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0107",
+  "old": [
+   "cat_individuals_dataset/0107/0107_000.JPG",
+   "cat_individuals_dataset/0107/0107_001.JPG",
+   "cat_individuals_dataset/0107/0107_002.JPG",
+   "cat_individuals_dataset/0107/0107_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0107/0107_013.JPG",
+   "cat_individuals_dataset/0107/0107_012.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0095",
+  "old": [
+   "cat_individuals_dataset/0095/0095_000.JPG",
+   "cat_individuals_dataset/0095/0095_001.JPG",
+   "cat_individuals_dataset/0095/0095_002.JPG",
+   "cat_individuals_dataset/0095/0095_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0095/0095_028.JPG",
+   "cat_individuals_dataset/0095/0095_027.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0059",
+  "old": [
+   "cat_individuals_dataset/0059/0059_000.JPG",
+   "cat_individuals_dataset/0059/0059_001.JPG",
+   "cat_individuals_dataset/0059/0059_002.JPG",
+   "cat_individuals_dataset/0059/0059_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0059/0059_027.JPG",
+   "cat_individuals_dataset/0059/0059_026.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0158",
+  "old": [
+   "cat_individuals_dataset/0158/0158_000.JPG",
+   "cat_individuals_dataset/0158/0158_001.JPG",
+   "cat_individuals_dataset/0158/0158_002.JPG",
+   "cat_individuals_dataset/0158/0158_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0158/0158_021.JPG",
+   "cat_individuals_dataset/0158/0158_020.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0495",
+  "old": [
+   "cat_individuals_dataset/0495/0495_000.jpg",
+   "cat_individuals_dataset/0495/0495_001.jpg",
+   "cat_individuals_dataset/0495/0495_002.jpg",
+   "cat_individuals_dataset/0495/0495_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0495/0495_022.jpg",
+   "cat_individuals_dataset/0495/0495_021.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0265",
+  "old": [
+   "cat_individuals_dataset/0265/0265_000.jpg",
+   "cat_individuals_dataset/0265/0265_001.jpg",
+   "cat_individuals_dataset/0265/0265_002.jpg",
+   "cat_individuals_dataset/0265/0265_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0265/0265_037.jpg",
+   "cat_individuals_dataset/0265/0265_036.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0243",
+  "old": [
+   "cat_individuals_dataset/0243/0243_000.jpg",
+   "cat_individuals_dataset/0243/0243_001.jpg",
+   "cat_individuals_dataset/0243/0243_002.jpg",
+   "cat_individuals_dataset/0243/0243_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0243/0243_019.jpg",
+   "cat_individuals_dataset/0243/0243_018.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0063",
+  "old": [
+   "cat_individuals_dataset/0063/0063_000.JPG",
+   "cat_individuals_dataset/0063/0063_001.JPG",
+   "cat_individuals_dataset/0063/0063_002.JPG",
+   "cat_individuals_dataset/0063/0063_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0063/0063_037.JPG",
+   "cat_individuals_dataset/0063/0063_036.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0071",
+  "old": [
+   "cat_individuals_dataset/0071/0071_000.JPG",
+   "cat_individuals_dataset/0071/0071_001.JPG",
+   "cat_individuals_dataset/0071/0071_002.JPG",
+   "cat_individuals_dataset/0071/0071_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0071/0071_039.JPG",
+   "cat_individuals_dataset/0071/0071_038.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0294",
+  "old": [
+   "cat_individuals_dataset/0294/0294_000.jpg",
+   "cat_individuals_dataset/0294/0294_001.jpg",
+   "cat_individuals_dataset/0294/0294_002.jpg",
+   "cat_individuals_dataset/0294/0294_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0294/0294_009.jpg",
+   "cat_individuals_dataset/0294/0294_008.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0444",
+  "old": [
+   "cat_individuals_dataset/0444/0444_000.jpeg",
+   "cat_individuals_dataset/0444/0444_001.jpeg",
+   "cat_individuals_dataset/0444/0444_002.jpeg",
+   "cat_individuals_dataset/0444/0444_003.jpeg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0444/0444_019.jpeg",
+   "cat_individuals_dataset/0444/0444_018.jpeg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0491",
+  "old": [
+   "cat_individuals_dataset/0491/0491_000.jpg",
+   "cat_individuals_dataset/0491/0491_001.jpg",
+   "cat_individuals_dataset/0491/0491_002.jpg",
+   "cat_individuals_dataset/0491/0491_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0491/0491_014.jpg",
+   "cat_individuals_dataset/0491/0491_013.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0044",
+  "old": [
+   "cat_individuals_dataset/0044/0044_000.JPG",
+   "cat_individuals_dataset/0044/0044_001.JPG",
+   "cat_individuals_dataset/0044/0044_002.JPG",
+   "cat_individuals_dataset/0044/0044_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0044/0044_051.JPG",
+   "cat_individuals_dataset/0044/0044_050.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0051",
+  "old": [
+   "cat_individuals_dataset/0051/0051_000.JPG",
+   "cat_individuals_dataset/0051/0051_001.JPG",
+   "cat_individuals_dataset/0051/0051_002.JPG",
+   "cat_individuals_dataset/0051/0051_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0051/0051_019.JPG",
+   "cat_individuals_dataset/0051/0051_018.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0331",
+  "old": [
+   "cat_individuals_dataset/0331/0331_000.jpg",
+   "cat_individuals_dataset/0331/0331_001.jpg",
+   "cat_individuals_dataset/0331/0331_002.jpg",
+   "cat_individuals_dataset/0331/0331_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0331/0331_009.jpg",
+   "cat_individuals_dataset/0331/0331_008.jpg"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0150",
+  "old": [
+   "cat_individuals_dataset/0150/0150_000.JPG",
+   "cat_individuals_dataset/0150/0150_001.JPG",
+   "cat_individuals_dataset/0150/0150_002.JPG",
+   "cat_individuals_dataset/0150/0150_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0150/0150_036.JPG",
+   "cat_individuals_dataset/0150/0150_035.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0017",
+  "old": [
+   "cat_individuals_dataset/0017/0017_000.JPG",
+   "cat_individuals_dataset/0017/0017_001.JPG",
+   "cat_individuals_dataset/0017/0017_002.JPG",
+   "cat_individuals_dataset/0017/0017_003.JPG"
+  ],
+  "new": [
+   "cat_individuals_dataset/0017/0017_061.JPG",
+   "cat_individuals_dataset/0017/0017_060.JPG"
+  ]
+ },
+ {
+  "species": "cat",
+  "name": "0486",
+  "old": [
+   "cat_individuals_dataset/0486/0486_000.jpg",
+   "cat_individuals_dataset/0486/0486_001.jpg",
+   "cat_individuals_dataset/0486/0486_002.jpg",
+   "cat_individuals_dataset/0486/0486_003.jpg"
+  ],
+  "new": [
+   "cat_individuals_dataset/0486/0486_037.jpg",
+   "cat_individuals_dataset/0486/0486_036.jpg"
+  ]
+ }
+]
